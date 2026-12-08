@@ -13,7 +13,7 @@
 <script src="./app.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="brand"><img src="./imagens/icon-192.png" alt=""><div><h1>DRIVE <span>INDUSTRIAL</span></h1><p>Central de acionamentos</p></div></div><span class="version">V 0.2</span></header>
+<header class="top"><div class="brand"><img src="./imagens/icon-192.png" alt=""><div><h1>DRIVE <span>INDUSTRIAL</span></h1><p>Central de acionamentos</p></div></div><span class="version">V 0.3</span></header>
 <main>
 <section class="intro"><span class="eyebrow">CONSULTA TÉCNICA / 01</span><h2>Seu próximo diagnóstico começa aqui.</h2><p>Encontre o equipamento e acesse sua ficha técnica.</p><label class="search-label" for="search">Pesquisar equipamento</label><input type="search" id="search" placeholder="Ex.: G120, CFW500, SSW07" autocomplete="off"><div id="searchResults" class="results" hidden></div></section>
 <section class="section"><h2><span>01</span> Tipo de equipamento</h2><div class="grid two" id="types"><button type="button" class="choice" data-type="inversores" aria-pressed="false"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M2 15 Q8 0 14 15 T26 15 T38 15 T46 15"/></svg><strong>Inversores</strong><small>Controle de frequência</small></button><button type="button" class="choice" data-type="softstarters" aria-pressed="false"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M2 26 H9 L34 4 H46"/></svg><strong>Soft starters</strong><small>Partida suave</small></button></div></section>
@@ -22,5 +22,5 @@
 <section class="section detail" id="detail" hidden><h2><span>04</span> Ficha do equipamento</h2><div class="panel"><div class="eyebrow" id="detailBrand"></div><h3 id="detailName"></h3><p class="muted">Dados de identificação informados por você. Não representam uma especificação validada.</p><div class="fields"><label>Referência completa<input id="reference" placeholder="Código da etiqueta"></label><label>Firmware (se houver)<input id="firmware" placeholder="Versão"></label><label>Potência do motor (CV)<input id="power" type="number" inputmode="decimal" min="0" step="any" placeholder="Ex.: 5"></label><label>Tensão nominal (V)<input id="voltage" type="number" inputmode="numeric" min="0" placeholder="Ex.: 380"></label><label>Corrente nominal (A)<input id="current" type="number" inputmode="decimal" min="0" step="any" placeholder="Ex.: 10"></label></div><p id="powerInfo" class="muted" aria-live="polite"></p><div class="tabs" id="tabs" role="group" aria-label="Conteúdo técnico"></div><div class="tab-content" id="tabContent" aria-live="polite"></div></div></section>
 <p id="status" role="status" class="status">Carregando catálogo...</p>
 <noscript>Ative o JavaScript para utilizar a consulta.</noscript>
-</main><footer>DRIVE INDUSTRIAL • Protótipo 0.2<br>Consulta e treinamento — não controla equipamentos reais.</footer>
+</main><footer>DRIVE INDUSTRIAL • Protótipo 0.3<br>Consulta e treinamento — não controla equipamentos reais.</footer>
 </body></html>

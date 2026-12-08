@@ -1,0 +1,265 @@
+{
+  "model": "SINAMICS G120",
+  "edition": "Siemens • CU240B-2/CU240E-2 • 01/2011 FW 4.4; List Manual 02/2023",
+  "note": "ESCOPO: CU240B-2/CU240E-2. Não aplicar diretamente a CU250S-2, G120D, G120X ou outras CUs. Consulta inicial, não exaustiva. Confirme a revisão aplicável e siga os procedimentos de segurança.",
+  "sections": {
+    "Identificação": {
+      "items": [
+        [
+          "Arquitetura modular",
+          "Identifique separadamente a Control Unit e o Power Module (PM)."
+        ],
+        [
+          "Referência",
+          "Anote os códigos das duas unidades e versão de firmware. Tensão e corrente dependem do PM."
+        ],
+        [
+          "Dimensionamento",
+          "Os campos de CV, V e A são informativos; dimensione pela referência, corrente de saída, regime de sobrecarga e condições ambientais."
+        ],
+        [
+          "Foto e tabela por referência",
+          "Pendentes de cadastro."
+        ]
+      ],
+      "source": ""
+    },
+    "Parâmetros": {
+      "rows": [
+        [
+          "p0010",
+          "Filtro de comissionamento",
+          "0 = pronto; 1 = rápido; 30 = restauração",
+          "Use o fluxo de comissionamento do manual."
+        ],
+        [
+          "p0304",
+          "Tensão nominal do motor",
+          "V",
+          "Conforme placa e ligação adotada."
+        ],
+        [
+          "p0305",
+          "Corrente nominal do motor",
+          "A",
+          "Conforme placa, não corrente estimada pelo CV."
+        ],
+        [
+          "p0307",
+          "Potência nominal do motor",
+          "kW ou hp",
+          "Verifique padrão IEC/NEMA."
+        ],
+        [
+          "p0308",
+          "Fator de potência",
+          "cos φ",
+          "Conforme placa, se aplicável."
+        ],
+        [
+          "p0310",
+          "Frequência nominal do motor",
+          "Hz",
+          "Valor de placa."
+        ],
+        [
+          "p0311",
+          "Rotação nominal do motor",
+          "rpm",
+          "Valor de placa."
+        ],
+        [
+          "p0335",
+          "Tipo de refrigeração",
+          "Conforme tipo do motor",
+          "Importante para proteção térmica."
+        ],
+        [
+          "p1080",
+          "Velocidade mínima",
+          "rpm na configuração de unidades documentada",
+          "Não confundir com Hz; confira unidade exibida."
+        ],
+        [
+          "p1082",
+          "Velocidade máxima",
+          "rpm na configuração de unidades documentada",
+          "Respeite limites mecânicos e do motor."
+        ],
+        [
+          "p1120",
+          "Tempo de aceleração",
+          "s",
+          "Ajuste conforme inércia e capacidade da máquina."
+        ],
+        [
+          "p1121",
+          "Tempo de desaceleração",
+          "s",
+          "Considere regeneração e parada segura."
+        ],
+        [
+          "p1300",
+          "Modo de controle",
+          "0 = U/f linear (na edição citada)",
+          "Outros modos dependem da configuração."
+        ],
+        [
+          "p0840",
+          "Fonte de ON/OFF1",
+          "Entrada BICO",
+          "Vincula a origem do comando; não é valor de velocidade."
+        ],
+        [
+          "r0722",
+          "Estado das entradas digitais",
+          "Leitura",
+          "Auxilia a diagnosticar se o comando chega ao inversor."
+        ],
+        [
+          "p2103",
+          "Fonte de reconhecimento de falha",
+          "Entrada BICO",
+          "Verificar a origem configurada; não rearme sem corrigir a causa."
+        ],
+        [
+          "p0015",
+          "Macro de configuração",
+          "Código conforme CU e revisão",
+          "Pode alterar várias interligações; não use macro genérica."
+        ],
+        [
+          "p0970",
+          "Restauração",
+          "1 = reset de parâmetros conforme List Manual 02/2023",
+          "Não é reconhecimento de falha."
+        ]
+      ],
+      "source": "FW 4.4, §§ 1.5, 4.2.2 e 5.2; List Manual 02/2023, p0015 e p0970."
+    },
+    "Reset": {
+      "items": [
+        [
+          "Reconhecimento de falha",
+          "Registre código e valor adicional, corrija a causa, iniba partida e use o reconhecimento previsto para a falha e a interface configurada. Nem toda falha admite rearme imediato."
+        ],
+        [
+          "Preparação obrigatória",
+          "Impeça movimento inesperado, faça backup, obtenha autorização e confirme referência e firmware. Intervenção elétrica somente por profissional habilitado, com isolamento e verificação de ausência de tensão conforme manual."
+        ],
+        [
+          "1 — p0010 = 30",
+          "Habilita o reset de parâmetros, conforme List Manual 02/2023."
+        ],
+        [
+          "2 — p0970 = 1",
+          "Solicita restauração dos parâmetros."
+        ],
+        [
+          "3 — aguarde",
+          "Verifique p0970 = 0 e r3996[0] = 0. Se aparecer F01659, interrompa e consulte o procedimento Safety específico; não tente contornar."
+        ],
+        [
+          "Após restaurar",
+          "Recomissione e valide proteções, limites, comandos, sentido e funções de segurança antes de liberar a máquina. Não altere parâmetros Safety por esta ficha."
+        ]
+      ],
+      "source": "Consulte a revisão indicada em cada procedimento."
+    },
+    "Falhas": {
+      "rows": [
+        [
+          "F30001",
+          "Sobrecorrente",
+          "Investigue carga, dados de placa e curto/fuga nos cabos e motor."
+        ],
+        [
+          "F30002",
+          "Sobretensão no barramento CC",
+          "Verifique alimentação, regeneração e tempo de desaceleração."
+        ],
+        [
+          "F30003",
+          "Subtensão no barramento CC",
+          "Verifique quedas de alimentação e proteções de entrada."
+        ],
+        [
+          "F30004",
+          "Temperatura elevada da unidade de potência",
+          "Investigue ventilação, temperatura ambiente e carga."
+        ],
+        [
+          "A05000",
+          "Aviso de temperatura do dissipador",
+          "Verifique refrigeração antes de ocorrer desligamento."
+        ]
+      ],
+      "source": "List Manual CU240B/E-2 01/2012, capítulo de mensagens; instruções FW 4.5, monitoramento térmico."
+    },
+    "Ligações": {
+      "items": [
+        [
+          "Comando e I/O",
+          "Os bornes dependem da CU; confirme esquema da variante. r0722 indica entradas digitais."
+        ],
+        [
+          "Potência",
+          "Use o manual do PM instalado. Não há diagrama universal."
+        ]
+      ],
+      "source": ""
+    },
+    "Aplicações": {
+      "items": [
+        [
+          "Comando externo",
+          "Identifique macro e fonte ON/OFF1 (p0840), referência de velocidade e intertravamentos."
+        ],
+        [
+          "Comando pelo painel",
+          "BOP-2/IOP conforme compatibilidade; confirme prioridade local e condições de partida."
+        ],
+        [
+          "Rede industrial",
+          "Confira interface da CU e telegrama configurado; não há configuração única."
+        ]
+      ],
+      "source": ""
+    },
+    "Manual": {
+      "links": [
+        [
+          "Instruções CU240B-2/CU240E-2 — FW 4.4",
+          "https://support.industry.siemens.com/cs/attachments/50815575/Control_Units_CU240B-2_and_CU240E-2_en-US.pdf"
+        ],
+        [
+          "Lista de parâmetros — 02/2023",
+          "https://support.industry.siemens.com/cs/attachments/109817919/G120_CU240BE-2_list_man_0223_en-US.pdf"
+        ],
+        [
+          "Lista de parâmetros e falhas — 01/2012",
+          "https://cache.industry.siemens.com/dl/files/596/59745596/att_77615/v1/LH11_0112_eng.pdf"
+        ],
+        [
+          "Instruções FW 4.5 — monitoramento térmico",
+          "https://support.industry.siemens.com/cs/attachments/61618946/Control_Units_CU240B-2_and_CU240E-2_en-US.pdf"
+        ]
+      ],
+      "items": [
+        [
+          "Offline",
+          "As fichas são armazenadas no aplicativo; os PDFs externos exigem internet ou download separado."
+        ]
+      ]
+    },
+    "Simulador": {
+      "items": [
+        [
+          "Em desenvolvimento",
+          "A IHM virtual ainda não está disponível."
+        ]
+      ],
+      "source": ""
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "model": "MICROMASTER 440",
+  "edition": "Siemens • Instruções compactas 07/2005; 6SE6400-5CA00-0BP0; lista 6SE6400-5BB00-0BP0",
+  "note": "ESCOPO: MICROMASTER 440. Não confundir com MM420, MM430 ou SINAMICS. Consulta inicial, não exaustiva. Confirme a revisão aplicável e siga os procedimentos de segurança.",
+  "sections": {
+    "Identificação": {
+      "items": [
+        [
+          "Linha MICROMASTER",
+          "Identifique referência 6SE e tamanho construtivo na etiqueta."
+        ],
+        [
+          "Painel",
+          "BOP/AOP conforme acessórios e documentação."
+        ],
+        [
+          "Dimensionamento",
+          "Os campos de CV, V e A são informativos; dimensione pela referência, corrente de saída, regime de sobrecarga e condições ambientais."
+        ],
+        [
+          "Foto e tabela por referência",
+          "Pendentes de cadastro."
+        ]
+      ],
+      "source": ""
+    },
+    "Parâmetros": {
+      "rows": [
+        [
+          "P0003",
+          "Nível de acesso",
+          "1 = padrão",
+          "Outros níveis no manual."
+        ],
+        [
+          "P0004",
+          "Filtro de parâmetros",
+          "0 = todos",
+          "Permite visualizar os parâmetros."
+        ],
+        [
+          "P0010",
+          "Comissionamento",
+          "0 = pronto; 30 = fábrica",
+          "Reset somente após backup."
+        ],
+        [
+          "P0304",
+          "Tensão nominal do motor",
+          "V",
+          "Conforme placa e ligação adotada."
+        ],
+        [
+          "P0305",
+          "Corrente nominal do motor",
+          "A",
+          "Conforme placa, não corrente estimada pelo CV."
+        ],
+        [
+          "P0307",
+          "Potência nominal do motor",
+          "kW ou hp",
+          "Verifique padrão IEC/NEMA."
+        ],
+        [
+          "P0308",
+          "Fator de potência",
+          "cos φ",
+          "Conforme placa, se aplicável."
+        ],
+        [
+          "P0310",
+          "Frequência nominal do motor",
+          "Hz",
+          "Valor de placa."
+        ],
+        [
+          "P0311",
+          "Rotação nominal",
+          "rpm",
+          "Valor de placa."
+        ],
+        [
+          "P0700",
+          "Fonte de comando",
+          "1 = BOP; 2 = bornes",
+          "A alteração pode redefinir atribuições."
+        ],
+        [
+          "P0701",
+          "Função da entrada digital 1",
+          "1 = ON/OFF1; 9 = reconhecimento de falha",
+          "Confira conjunto de dados ativo."
+        ],
+        [
+          "P1000",
+          "Fonte da referência",
+          "2 = entrada analógica",
+          "Confira origem da frequência."
+        ],
+        [
+          "P1080",
+          "Frequência mínima",
+          "Hz",
+          "Limite inferior."
+        ],
+        [
+          "P1082",
+          "Frequência máxima",
+          "Hz",
+          "Limite superior seguro."
+        ],
+        [
+          "P1120",
+          "Aceleração",
+          "s",
+          "Considere a carga."
+        ],
+        [
+          "P1121",
+          "Desaceleração",
+          "s",
+          "Considere energia regenerativa."
+        ],
+        [
+          "P1300",
+          "Modo de controle",
+          "0 = U/f linear",
+          "Consulte opções no manual."
+        ],
+        [
+          "P0970",
+          "Reset de fábrica",
+          "1 = iniciar reset",
+          "Após P0010 = 30."
+        ]
+      ],
+      "source": "Compacto 07/2005, §§ 3, 6; lista de parâmetros, P0700/P0701."
+    },
+    "Reset": {
+      "items": [
+        [
+          "Reconhecimento de falha",
+          "Registre código e valor adicional, corrija a causa, iniba partida e use o reconhecimento previsto para a falha e a interface configurada. Nem toda falha admite rearme imediato."
+        ],
+        [
+          "Preparação obrigatória",
+          "Impeça movimento inesperado, faça backup, obtenha autorização e confirme referência e firmware. Intervenção elétrica somente por profissional habilitado, com isolamento e verificação de ausência de tensão conforme manual."
+        ],
+        [
+          "1 — P0003 = 1",
+          "Acesso padrão."
+        ],
+        [
+          "2 — P0004 = 0",
+          "Filtro de todos os parâmetros."
+        ],
+        [
+          "3 — P0010 = 30",
+          "Modo de restauração."
+        ],
+        [
+          "4 — P0970 = 1",
+          "Inicia restauração. Aguarde P0970 e P0010 retornarem a zero."
+        ],
+        [
+          "Após restaurar",
+          "Recomissione e valide proteções, limites, comandos, sentido e funções de segurança antes de liberar a máquina. Não altere parâmetros Safety por esta ficha."
+        ]
+      ],
+      "source": "Consulte a revisão indicada em cada procedimento."
+    },
+    "Falhas": {
+      "rows": [
+        [
+          "F0001",
+          "Sobrecorrente",
+          "Investigue motor bloqueado, sobrecarga, dados nominais e cabos."
+        ],
+        [
+          "F0002",
+          "Sobretensão",
+          "Avalie alimentação, regeneração e rampa de desaceleração."
+        ],
+        [
+          "F0003",
+          "Subtensão",
+          "Investigue interrupções ou quedas da rede."
+        ],
+        [
+          "F0004",
+          "Sobretemperatura do inversor",
+          "Confira ventilação, ambiente e ventilador."
+        ],
+        [
+          "F0005",
+          "Sobrecarga I²t do inversor",
+          "Confira dimensionamento e ciclo de trabalho."
+        ],
+        [
+          "F0011",
+          "Sobretemperatura do motor",
+          "Verifique carga e proteção térmica."
+        ],
+        [
+          "F0021",
+          "Fuga à terra",
+          "Investigue circuito de potência com isolamento seguro; a disponibilidade depende da carcaça."
+        ],
+        [
+          "F0030",
+          "Falha do ventilador",
+          "Inspecione refrigeração com equipamento isolado."
+        ],
+        [
+          "F0072",
+          "Falha de referência USS no COM link",
+          "Verifique comunicação e mestre."
+        ],
+        [
+          "F0080",
+          "Perda do sinal analógico",
+          "Verifique cabo e fonte de referência."
+        ],
+        [
+          "A0501",
+          "Limite de corrente",
+          "Avalie carga e rampa."
+        ],
+        [
+          "A0502",
+          "Limite de sobretensão",
+          "Investigue regeneração e alimentação."
+        ],
+        [
+          "A0504",
+          "Aviso térmico do inversor",
+          "Confira ventilação."
+        ],
+        [
+          "A0511",
+          "Aviso térmico I²t do motor",
+          "Confira carga e dados térmicos."
+        ]
+      ],
+      "source": "Instruções de operação § 6.3; compacto 07/2005 § 7.2."
+    },
+    "Ligações": {
+      "items": [
+        [
+          "Bornes de comando",
+          "Consulte seção 2 do compacto. Na configuração descrita na Fig. 3-1, as entradas DIN1, DIN2 e DIN3 correspondem aos bornes 5, 6 e 7. Verifique a atribuição efetiva antes de ligar."
+        ],
+        [
+          "Potência",
+          "Consulte diagrama para a carcaça exata, não interligue por semelhança com outros modelos."
+        ]
+      ],
+      "source": ""
+    },
+    "Aplicações": {
+      "items": [
+        [
+          "Comando BOP",
+          "P0700 = 1 seleciona o painel; confirme também a fonte de referência e a segurança da máquina."
+        ],
+        [
+          "Comando por bornes",
+          "P0700 = 2 seleciona entradas; P1000 = 2 seleciona referência analógica. Confira atribuições e escala do sinal."
+        ],
+        [
+          "Comunicação USS",
+          "Verifique interface, endereço e taxa compatíveis com o mestre."
+        ]
+      ],
+      "source": ""
+    },
+    "Manual": {
+      "links": [
+        [
+          "Instruções compactas — 07/2005",
+          "https://support.industry.siemens.com/cs/attachments/21742072/440_COM_21742072_en_0705.pdf"
+        ],
+        [
+          "Instruções de operação",
+          "https://support.industry.siemens.com/cs/attachments/7316836/MM440_OPI_English.pdf"
+        ],
+        [
+          "Lista de parâmetros",
+          "https://support.industry.siemens.com/cs/attachments/7306311/MM440_Parameter_Engl.pdf"
+        ]
+      ],
+      "items": [
+        [
+          "Offline",
+          "As fichas são armazenadas no aplicativo; os PDFs externos exigem internet ou download separado."
+        ]
+      ]
+    },
+    "Simulador": {
+      "items": [
+        [
+          "Em desenvolvimento",
+          "A IHM virtual ainda não está disponível."
+        ]
+      ],
+      "source": ""
+    }
+  }
+}
