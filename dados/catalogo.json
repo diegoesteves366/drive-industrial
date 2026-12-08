@@ -1,0 +1,85 @@
+[
+  {
+    "id": "siemens",
+    "name": "Siemens",
+    "color": "#00b8b4",
+    "inversores": [
+      "SINAMICS V20",
+      "SINAMICS G120",
+      "SINAMICS G120C",
+      "SINAMICS G120X",
+      "MICROMASTER 420",
+      "MICROMASTER 440"
+    ],
+    "softstarters": [
+      "SIRIUS 3RW30",
+      "SIRIUS 3RW40",
+      "SIRIUS 3RW44",
+      "SIRIUS 3RW50",
+      "SIRIUS 3RW52",
+      "SIRIUS 3RW55"
+    ]
+  },
+  {
+    "id": "weg",
+    "name": "WEG",
+    "color": "#489eea",
+    "inversores": [
+      "CFW08",
+      "CFW10",
+      "CFW11",
+      "CFW100",
+      "CFW300",
+      "CFW320",
+      "CFW500",
+      "CFW700",
+      "CFW900"
+    ],
+    "softstarters": [
+      "SSW05",
+      "SSW06",
+      "SSW07",
+      "SSW08",
+      "SSW900"
+    ]
+  },
+  {
+    "id": "schneider",
+    "name": "Schneider Electric",
+    "color": "#70d481",
+    "inversores": [
+      "ATV12",
+      "ATV31",
+      "ATV312",
+      "ATV320",
+      "ATV340",
+      "ATV610",
+      "ATV630"
+    ],
+    "softstarters": [
+      "ATS01",
+      "ATS22",
+      "ATS48",
+      "ATS480"
+    ]
+  },
+  {
+    "id": "danfoss",
+    "name": "Danfoss",
+    "color": "#ff717c",
+    "inversores": [
+      "FC51",
+      "FC102",
+      "FC202",
+      "FC301",
+      "FC302",
+      "iC2-Micro"
+    ],
+    "softstarters": [
+      "MCD201",
+      "MCD202",
+      "MCD500",
+      "MCD600"
+    ]
+  }
+]
