@@ -1,0 +1,291 @@
+{
+  "model": "SINAMICS V20",
+  "edition": "Siemens • 12/2024 • A5E34560092-017 / A5E52951737A AB",
+  "note": "Consulta resumida da família. Confirme referência, firmware e manual aplicável. Somente profissional habilitado; impeça partida inesperada e siga procedimentos de segurança.",
+  "sections": {
+    "Identificação": {
+      "items": [
+        [
+          "Alimentação",
+          "200–240 V monofásica ou 380–480 V trifásica, conforme versão."
+        ],
+        [
+          "Dimensionamento",
+          "Selecione pela referência exata, corrente de saída e regime de carga. Os campos acima são dados informados, não seleção automática."
+        ],
+        [
+          "Foto e tabela por referência",
+          "Pendentes."
+        ]
+      ]
+    },
+    "Parâmetros": {
+      "rows": [
+        [
+          "P0003",
+          "Acesso",
+          "1 = padrão; 2 = ampliado; 3 = especialista",
+          "Escolhe o nível de acesso."
+        ],
+        [
+          "P0010",
+          "Comissionamento",
+          "1 = rápido; 30 = restauração",
+          "Abre o modo de configuração correspondente."
+        ],
+        [
+          "P0100",
+          "Frequência/unidade",
+          "0 = 50 Hz/kW; 1 = 60 Hz/hp; 2 = 60 Hz/kW",
+          "Escolha conforme placa e unidade."
+        ],
+        [
+          "P0304",
+          "Tensão do motor",
+          "V",
+          "Placa e ligação estrela/triângulo."
+        ],
+        [
+          "P0305",
+          "Corrente do motor",
+          "A",
+          "Corrente de placa para a ligação utilizada."
+        ],
+        [
+          "P0307",
+          "Potência do motor",
+          "kW ou hp (P0100)",
+          "Não confundir CV com hp."
+        ],
+        [
+          "P0308",
+          "Fator de potência",
+          "cos φ",
+          "Quando visível; conforme placa."
+        ],
+        [
+          "P0310",
+          "Frequência do motor",
+          "Hz",
+          "Dados de placa."
+        ],
+        [
+          "P0311",
+          "Rotação nominal",
+          "rpm",
+          "Dados de placa."
+        ],
+        [
+          "P0700",
+          "Origem do comando",
+          "1 = IHM; 2 = bornes; 5 = RS485",
+          "Alterar pode redefinir outras atribuições; confira a lógica."
+        ],
+        [
+          "P1000",
+          "Origem da referência",
+          "1 = MOP; 2 = AI1; 3 = fixa; 5 = RS485; 7 = AI2",
+          "Define de onde vem a velocidade solicitada."
+        ],
+        [
+          "P1080",
+          "Frequência mínima",
+          "Hz",
+          "Limite inferior compatível com a carga."
+        ],
+        [
+          "P1082",
+          "Frequência máxima",
+          "Hz",
+          "Respeite limites mecânicos e do motor."
+        ],
+        [
+          "P1120",
+          "Aceleração",
+          "s",
+          "Ajuste conforme carga e corrente."
+        ],
+        [
+          "P1121",
+          "Desaceleração",
+          "s",
+          "Considere a inércia e energia regenerativa."
+        ],
+        [
+          "P3900",
+          "Fim do comissionamento",
+          "3 = conclusão e cálculo de dados do motor",
+          "No fluxo de comissionamento rápido descrito no manual."
+        ]
+      ],
+      "source": "Manual compacto §§ 6.1 e 7; manual completo § 8.2."
+    },
+    "Reset": {
+      "items": [
+        [
+          "Reconhecer falha",
+          "Corrija a causa e impeça partida inesperada. Na indicação de falha, toque breve em OK no BOP para falhas que admitem reconhecimento. Algumas exigem procedimento específico."
+        ],
+        [
+          "Restauração de fábrica — preparação",
+          "Motor parado, comando de partida inibido e backup dos parâmetros antes de alterar."
+        ],
+        [
+          "1 — P0003 = 1",
+          "Nível de acesso padrão."
+        ],
+        [
+          "2 — P0010 = 30",
+          "Modo de restauração."
+        ],
+        [
+          "3 — P0970 = 21",
+          "Restaura parâmetros e padrões do usuário. Aguarde conclusão; P0010 e P0970 retornam a 0."
+        ],
+        [
+          "P0970 = 1",
+          "Restaura padrões do usuário se armazenados; caso contrário, padrões de fábrica."
+        ],
+        [
+          "Após reset",
+          "Recomissione e verifique todas as funções de proteção, comando e sentido antes de liberar a máquina. P0970 = 31 é especial para F51, não um reset de rotina."
+        ]
+      ],
+      "source": "Manual compacto § 5.5 e teclado § 5.1."
+    },
+    "Falhas": {
+      "rows": [
+        [
+          "F1",
+          "Sobrecorrente",
+          "Investigue curto, fuga à terra, sobrecarga, dados do motor e aceleração."
+        ],
+        [
+          "F2",
+          "Sobretensão",
+          "Verifique alimentação e desaceleração excessivamente rápida."
+        ],
+        [
+          "F3",
+          "Subtensão",
+          "Investigue tensão de alimentação."
+        ],
+        [
+          "F4",
+          "Temperatura do inversor alta",
+          "Verifique ventilação, ambiente e carga."
+        ],
+        [
+          "F5",
+          "Sobrecarga térmica I²t do inversor",
+          "Confira ciclo de carga e dimensionamento."
+        ],
+        [
+          "F11",
+          "Temperatura do motor alta",
+          "Avalie carga, refrigeração e dados térmicos."
+        ],
+        [
+          "F72",
+          "Falha de referência USS/Modbus RS485",
+          "Investigue comunicação com o mestre."
+        ],
+        [
+          "F80",
+          "Perda de sinal analógico",
+          "Confira sinal e cabeamento."
+        ],
+        [
+          "A501",
+          "Limite de corrente",
+          "Investigue carga, compatibilidade motor/inversor e cabos."
+        ],
+        [
+          "A502",
+          "Limite de sobretensão",
+          "Confira alimentação se persistente."
+        ],
+        [
+          "A503",
+          "Limite de subtensão",
+          "Confira alimentação."
+        ],
+        [
+          "A504",
+          "Temperatura do inversor alta",
+          "Avalie ventilação e carga."
+        ],
+        [
+          "A511",
+          "Aviso térmico I²t do motor",
+          "Confira dados nominais e condições térmicas."
+        ]
+      ],
+      "source": "Manual compacto §§ 8.1–8.2. Lista selecionada, não exaustiva."
+    },
+    "Ligações": {
+      "items": [
+        [
+          "DI / AI / RS485",
+          "Entradas digitais, analógicas e comunicação; a função depende da macro selecionada."
+        ],
+        [
+          "Diagramas",
+          "Pendentes de inclusão por referência. Consulte o manual antes de qualquer ligação. Não efetue intervenção energizada."
+        ]
+      ],
+      "source": "Manual compacto §§ 4, 5.8 e 5.9."
+    },
+    "Aplicações": {
+      "items": [
+        [
+          "Cn001",
+          "Comando pelo painel BOP."
+        ],
+        [
+          "Cn002",
+          "Comando pelos bornes."
+        ],
+        [
+          "Cn007",
+          "Botoeiras externas e referência analógica."
+        ],
+        [
+          "Cn011",
+          "Modbus RTU."
+        ],
+        [
+          "Atenção",
+          "Macros podem alterar parâmetros. Consulte os diagramas e a sequência do fabricante antes de aplicar."
+        ]
+      ],
+      "source": "Manual compacto § 5.7."
+    },
+    "Manual": {
+      "links": [
+        [
+          "Manual completo em português — 12/2024",
+          "https://cache.industry.siemens.com/dl/files/897/109977897/att_1309678/v1/V20_op_instr_1224_pt-BR.pdf?download=true"
+        ],
+        [
+          "Manual compacto em inglês — 12/2024",
+          "https://support.industry.siemens.com/cs/attachments/109977915/V20_cmpct_op_instr_1224_en-US.pdf"
+        ]
+      ],
+      "items": [
+        [
+          "Acesso offline",
+          "A ficha está no cache do app; os PDFs externos exigem conexão, salvo se baixados separadamente."
+        ]
+      ]
+    },
+    "Simulador": {
+      "items": [
+        [
+          "Em desenvolvimento",
+          "O simulador de IHM será adicionado em outra versão."
+        ]
+      ]
+    }
+  }
+}
